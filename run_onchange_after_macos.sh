@@ -27,7 +27,7 @@ defaults write NSGlobalDomain com.apple.mouse.scaling -float 1.5
 # --- Finder ---
 defaults write com.apple.finder ShowPathbar -bool true
 defaults write com.apple.finder FXPreferredViewStyle -string "icnv"      # icon view
-defaults write com.apple.finder FXDefaultSearchScope -string "SCev"     # search this Mac
+defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"     # search this Mac
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 defaults write com.apple.finder _FXSortFoldersFirst -bool true
 defaults write com.apple.finder NewWindowTarget -string "PfDe"           # new window opens Desktop
