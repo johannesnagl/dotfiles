@@ -3,7 +3,7 @@ BREW_EXCLUDE='^mas "(GarageBand|iMovie|Keynote|Numbers|Pages)"'
 
 brewsave() {
   brew bundle dump --global --force &&
-    sed -i '' -E "/${BREW_EXCLUDE}/d" ~/.Brewfile &&
+    sed -i '' -E -e "/${BREW_EXCLUDE}/d" -e '/^#/d' ~/.Brewfile &&
     chezmoi re-add ~/.Brewfile
 }
 alias dotsave="brewsave && macsync"

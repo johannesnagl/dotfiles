@@ -1,16 +1,25 @@
-# Manage your dotfiles across multiple diverse machines, securely
+tap "johannesnagl/tap"
 brew "chezmoi"
-# GitHub command-line tool
 brew "gh"
-# Distributed revision control system
 brew "git"
-# Mac App Store command-line interface
 brew "mas"
-# Password manager that keeps all passwords secure behind one password
 cask "1password"
-# Anthropic's official Claude AI desktop app
 cask "claude"
-# Web browser
+cask "elgato-wave-link"
 cask "firefox@developer-edition"
-# Desktop client for Proton Pass
+cask "linear-linear"
+cask "logi-options+"
+cask "orbstack"
+cask "proton-drive"
 cask "proton-pass"
+cask "netbird-app"
+cask "opencode-desktop"
+cask "protonvpn"
+cask "rex-app"
+cask "signal"
+cask "slack"
+cask "threema@beta"
+cask "johannesnagl/tap/holdor"
+cask "johannesnagl/tap/showmd"
+mas "Ghostery AdBlocker for Privacy", id: 6504861501
+mas "Proton Pass for Safari", id: 6502835663

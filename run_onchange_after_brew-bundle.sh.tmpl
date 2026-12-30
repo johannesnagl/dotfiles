@@ -10,4 +10,8 @@ else
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 
+# Homebrew ignores third-party taps until they are trusted; trust only our own tap
+brew tap johannesnagl/tap
+brew trust johannesnagl/tap || true
+
 brew bundle --global --no-upgrade
