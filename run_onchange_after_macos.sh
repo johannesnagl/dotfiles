@@ -56,6 +56,9 @@ mkdir -p "$HOME/Code"
 defaults write com.superlogical.rex Workspace.darkThemeID -string "basalt-shore"
 defaults write com.superlogical.rex Workspace.lightThemeID -string "merino-light"
 defaults write com.superlogical.rex Workspace.terminalFontName -string "JetBrains Mono"
+defaults write com.superlogical.rex Workspace.terminalFontPointSize -float 13
+defaults write com.superlogical.rex Workspace.terminalCellHeightPercent -float 5
+defaults write com.superlogical.rex Workspace.terminalFontSmoothing -bool true
 defaults write com.superlogical.rex Workspace.animationStyle -string "snappy"
 defaults write com.superlogical.rex Workspace.appIcon -string "shell"
 defaults write com.superlogical.rex Workspace.appIconVisibility -string "dockOnly"
