@@ -1,12 +1,10 @@
 [user]
     name = Johannes Nagl
     email = johannes@nagl.name
-    signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINizGQmdAdr0LfAGlZooB4VVIAh98DNUhDzhrxQ//fy7
+    signingkey = ~/.ssh/id_ed25519.pub
 
 [gpg]
     format = ssh
-[gpg "ssh"]
-    program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
 [commit]
     gpgsign = true
 [tag]
