@@ -13,3 +13,6 @@ export PATH="$HOME/.local/bin:$PATH"
 # Find the defaults key behind a System Settings change: macsnap, change it, macdiff
 macsnap() { mkdir -p ~/.cache; defaults read > ~/.cache/defaults-before.txt; echo "Change the setting now, then run: macdiff"; }
 macdiff() { diff ~/.cache/defaults-before.txt <(defaults read); }
+
+# Prompt (keep last)
+command -v starship >/dev/null && eval "$(starship init zsh)"

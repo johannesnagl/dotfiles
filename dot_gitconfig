@@ -48,5 +48,5 @@
     amend = commit --amend --no-edit
 
 # Different email for work repos
-[includeIf "gitdir:~/code/swatio/"]
+[includeIf "gitdir/i:~/code/swatio/"]
     path = ~/.gitconfig-swatio
