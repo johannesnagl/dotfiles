@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Installs everything in ~/.Brewfile. chezmoi runs this on `apply`
+# whenever the Brewfile changes (the hash below changes with it).
+# Brewfile hash: {{ include "dot_Brewfile" | sha256sum }}
+set -euo pipefail
+
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+else
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
+
+brew bundle --global --no-upgrade

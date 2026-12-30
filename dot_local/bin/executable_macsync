@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""macsync: copy current macOS setting values into chezmoi, then commit and push.
+
+Tracked settings = every `defaults write` line in run_onchange_after_macos.sh.
+New settings are not picked up automatically: find them with macsnap/macdiff
+and add a `defaults write` line once.
+
+Usage:
+  macsync            update, commit and push
+  macsync --dry-run  only show what changed
+"""
+import pathlib
+import re
+import subprocess
+import sys
+
+DRY = "--dry-run" in sys.argv
+
+LINE = re.compile(
+    r'^(?P<pre>defaults(?P<host> -currentHost)? write (?P<domain>\S+) (?P<key>\S+) '
+    r'-(?P<type>bool|int|float|string) )(?P<val>"[^"]*"|\S+)(?P<post>.*)$'
+)
+
+
+def run(*cmd, check=True):
+    return subprocess.run(cmd, capture_output=True, text=True, check=check)
+
+
+def current(domain, key, host):
+    cmd = ["defaults"] + (["-currentHost"] if host else []) + ["read", domain, key]
+    r = run(*cmd, check=False)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def fmt(typ, raw):
+    raw = raw.strip('"')
+    if typ == "bool":
+        return "true" if raw.lower() in ("1", "true", "yes") else "false"
+    if typ == "int":
+        return str(int(float(raw)))
+    if typ == "float":
+        return "%g" % float(raw)
+    return '"%s"' % raw
+
+
+def main():
+    src = pathlib.Path(run("chezmoi", "source-path").stdout.strip())
+    path = src / "run_onchange_after_macos.sh"
+    lines = path.read_text().splitlines(keepends=True)
+
+    changes, out = [], []
+    for line in lines:
+        m = LINE.match(line.rstrip("\n"))
+        if not m or "$" in m["val"]:
+            out.append(line)
+            continue
+        cur = current(m["domain"], m["key"], m["host"])
+        old = fmt(m["type"], m["val"])
+        if cur is None:
+            print(f"  ! {m['domain']} {m['key']}: not set any more (left as {old})")
+            out.append(line)
+            continue
+        new = fmt(m["type"], cur)
+        if new != old:
+            changes.append(f"{m['domain']} {m['key']}: {old} -> {new}")
+            line = f"{m['pre']}{new}{m['post']}\n"
+        out.append(line)
+
+    if not changes:
+        print("macsync: no tracked settings changed.")
+        return
+    print("macsync: changed settings:")
+    for c in changes:
+        print("  " + c)
+    if DRY:
+        print("(dry run, nothing written)")
+        return
+
+    path.write_text("".join(out))
+    run("git", "-C", str(src), "add", path.name)
+    msg = "macsync: " + "; ".join(changes)
+    run("git", "-C", str(src), "commit", "-m", msg[:200])
+    push = run("git", "-C", str(src), "push", check=False)
+    print("Committed and pushed." if push.returncode == 0 else "Committed; push failed:\n" + push.stderr)
+
+
+if __name__ == "__main__":
+    main()
