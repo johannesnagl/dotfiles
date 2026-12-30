@@ -1,4 +1,11 @@
-alias brewsave="brew bundle dump --global --force && chezmoi re-add ~/.Brewfile"
+# Apps that must never end up in the Brewfile, even if installed (preinstalled Apple apps)
+BREW_EXCLUDE='^mas "(GarageBand|iMovie|Keynote|Numbers|Pages)"'
+
+brewsave() {
+  brew bundle dump --global --force &&
+    sed -i '' -E "/${BREW_EXCLUDE}/d" ~/.Brewfile &&
+    chezmoi re-add ~/.Brewfile
+}
 alias dotsave="brewsave && macsync"
 setopt interactive_comments
 export PATH="$HOME/.local/bin:$PATH"

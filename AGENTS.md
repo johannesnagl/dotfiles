@@ -40,7 +40,8 @@ Only add settings Johannes has actually changed; do not add "recommended" defaul
 
 **Apps** (`dot_Brewfile`): add `brew "…"`, `cask "…"` or `mas "Name", id: 123`. Verify names with
 `brew search --cask <name>` / `mas search <name>`. Note that `brewsave` regenerates the whole file from
-what is installed, so hand-written comments and order are lost on the next dump.
+what is installed, so hand-written comments and order are lost on the next dump. Apps that must never be
+in the Brewfile are listed in `BREW_EXCLUDE` in `dot_zshrc`; add them there, not only in the Brewfile.
 
 **Templates:** only `.tmpl` files may use `{{ }}`. After editing `.chezmoi.toml.tmpl`, Johannes must run
 `chezmoi init` on each Mac.
