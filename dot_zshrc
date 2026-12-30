@@ -14,5 +14,12 @@ export PATH="$HOME/.local/bin:$PATH"
 macsnap() { mkdir -p ~/.cache; defaults read > ~/.cache/defaults-before.txt; echo "Change the setting now, then run: macdiff"; }
 macdiff() { diff ~/.cache/defaults-before.txt <(defaults read); }
 
+# Tab completion (incl. completions shipped by Homebrew tools like gh, chezmoi)
+[ -n "$HOMEBREW_PREFIX" ] && FPATH="$HOMEBREW_PREFIX/share/zsh/site-functions:$FPATH"
+autoload -Uz compinit && compinit
+
+# Grey suggestions from history; → accepts
+[ -f "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+
 # Prompt (keep last)
 command -v starship >/dev/null && eval "$(starship init zsh)"
