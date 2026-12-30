@@ -1,0 +1,2 @@
+alias brewsave="brew bundle dump --global --force && chezmoi re-add ~/.Brewfile"
+setopt interactive_comments
