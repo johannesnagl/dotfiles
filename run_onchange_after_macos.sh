@@ -51,6 +51,26 @@ defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
 defaults write com.apple.menuextra.clock ShowSeconds -bool true
 defaults write com.apple.menuextra.clock ShowDate -int 0                 # date: when space allows
 
+# --- Rex (terminal) ---
+mkdir -p "$HOME/Code"
+defaults write com.superlogical.rex Workspace.darkThemeID -string "basalt-shore"
+defaults write com.superlogical.rex Workspace.lightThemeID -string "merino-light"
+defaults write com.superlogical.rex Workspace.terminalFontName -string "JetBrains Mono"
+defaults write com.superlogical.rex Workspace.animationStyle -string "snappy"
+defaults write com.superlogical.rex Workspace.appIcon -string "shell"
+defaults write com.superlogical.rex Workspace.appIconVisibility -string "dockOnly"
+defaults write com.superlogical.rex Workspace.tabStyle -string "vertical"
+defaults write com.superlogical.rex Workspace.tabBarEdge -string "bottom"
+defaults write com.superlogical.rex Workspace.tabIconTintMode -string "off"
+defaults write com.superlogical.rex Workspace.sidebarPosition -string "left"
+defaults write com.superlogical.rex Workspace.activityGrouping -string "priority"
+defaults write com.superlogical.rex Workspace.newSessionDirectory -string "~/Code"
+defaults write com.superlogical.rex Workspace.terminalCursorStyle -string "block"
+defaults write com.superlogical.rex Workspace.terminalCursorRounded -bool false
+defaults write com.superlogical.rex Workspace.terminalCursorThickness -float 1
+defaults write com.superlogical.rex Workspace.terminalSmoothScrolling -bool true
+defaults write com.superlogical.rex rex.agents.names-sessions -bool true
+
 # --- Apply ---
 for app in Finder Dock SystemUIServer; do
   killall "$app" >/dev/null 2>&1 || true
