@@ -12,6 +12,7 @@ cask "firefox@developer-edition"
 cask "font-jetbrains-mono"
 cask "johannesnagl/tap/holdor", trusted: true
 cask "linear"
+cask "linearmouse"
 cask "logi-options+"
 cask "netbird-app"
 cask "opencode-desktop"
