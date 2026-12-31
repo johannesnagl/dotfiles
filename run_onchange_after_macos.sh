@@ -31,8 +31,10 @@ defaults write com.apple.finder FXPreferredViewStyle -string "icnv"      # icon 
 defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"     # search this Mac
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 defaults write com.apple.finder _FXSortFoldersFirst -bool true
-defaults write com.apple.finder NewWindowTarget -string "PfDe"           # new window opens Desktop
+defaults write com.apple.finder NewWindowTarget -string "PfLo"           # new window opens the folder below
+defaults write com.apple.finder NewWindowTargetPath -string "file://$HOME/Code/"  # $HOME: not synced by macsync
 defaults write com.apple.finder FXRemoveOldTrashItems -bool true         # empty Trash after 30 days
+defaults write com.apple.finder WarnOnEmptyTrash -bool false             # no warning before emptying Trash
 defaults write com.apple.finder ShowHardDrivesOnDesktop -bool false
 defaults write com.apple.finder ShowExternalHardDrivesOnDesktop -bool true
 defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool false
