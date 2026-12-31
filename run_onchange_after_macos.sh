@@ -22,6 +22,7 @@ defaults write com.apple.AppleMultitouchTrackpad Clicking -bool false           
 defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerDrag -bool false
 defaults write com.apple.AppleMultitouchTrackpad TrackpadRightClick -bool false  # two-finger secondary click off
 defaults write NSGlobalDomain com.apple.trackpad.scaling -float 0.875
+defaults write NSGlobalDomain com.apple.trackpad.forceClick -bool false   # force click off
 defaults write NSGlobalDomain com.apple.mouse.scaling -float 1.5
 
 # --- Finder ---
@@ -42,6 +43,8 @@ defaults write com.apple.dock tilesize -int 46
 defaults write com.apple.dock show-recents -bool false
 defaults write com.apple.dock wvous-br-corner -int 1                     # bottom-right hot corner: no action
 defaults write com.apple.dock wvous-br-modifier -int 0
+defaults write com.apple.dock showMissionControlGestureEnabled -bool false  # Mission Control trackpad gesture off
+defaults write com.apple.dock showDesktopGestureEnabled -bool false      # Show Desktop trackpad gesture off
 
 # --- Windows ---
 defaults write com.apple.WindowManager GloballyEnabled -bool false       # Stage Manager off
@@ -50,6 +53,12 @@ defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
 # --- Menu bar clock ---
 defaults write com.apple.menuextra.clock ShowSeconds -bool true
 defaults write com.apple.menuextra.clock ShowDate -int 1                 # date: when space allows
+defaults write com.apple.menuextra.clock ShowDayOfWeek -bool false
+
+# --- Menu bar items ---
+defaults write com.apple.TextInputMenu visible -bool false               # input menu hidden
+defaults -currentHost write com.apple.Spotlight MenuItemHidden -bool true  # Spotlight icon hidden
+defaults -currentHost write com.apple.controlcenter Weather -int 2
 
 # --- Rex (terminal) ---
 mkdir -p "$HOME/Code"
