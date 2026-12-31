@@ -8,6 +8,7 @@ Managed with [chezmoi](https://www.chezmoi.io/).
 2. `bash ~/Downloads/install.sh johannesnagl`
 
 It installs Xcode CLT, Homebrew, git/gh/chezmoi, creates an SSH key, uploads it to GitHub,
+creates `~/Code/private`, clones `swatio/swatio` into `~/Code/swatio`,
 then runs `chezmoi init --apply`, which installs the Brewfile and applies the macOS settings.
 
 ## Daily use

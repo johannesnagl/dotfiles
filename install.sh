@@ -70,6 +70,14 @@ if ! grep -q "^github.com " "$HOME/.ssh/known_hosts" 2>/dev/null; then
   gh api meta --jq '.ssh_keys[]' | sed 's/^/github.com /' >> "$HOME/.ssh/known_hosts"
 fi
 
+step "Code folders"
+mkdir -p "$HOME/Code/private"
+if [[ ! -e "$HOME/Code/swatio" ]]; then
+  # Not fatal: without access to the repo, the rest of the setup should still run
+  git clone git@github.com:swatio/swatio.git "$HOME/Code/swatio" ||
+    echo "Could not clone swatio/swatio. Check your GitHub access, then run this script again." >&2
+fi
+
 step "Dotfiles (chezmoi): also runs brew bundle and macOS settings"
 if [[ ! -d "$HOME/.local/share/chezmoi/.git" ]]; then
   chezmoi init --apply "git@github.com:${GH_USER}/dotfiles.git"
