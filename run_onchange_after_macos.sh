@@ -49,7 +49,7 @@ defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
 
 # --- Menu bar clock ---
 defaults write com.apple.menuextra.clock ShowSeconds -bool true
-defaults write com.apple.menuextra.clock ShowDate -int 0                 # date: when space allows
+defaults write com.apple.menuextra.clock ShowDate -int 1                 # date: when space allows
 
 # --- Rex (terminal) ---
 mkdir -p "$HOME/Code"
